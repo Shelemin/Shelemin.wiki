@@ -5,4 +5,6 @@ Zer da theremin bat? Lehenengoetako musika-tresna elektronikoetako bat da, musik
 # Eskaera
 Proiektu honetan zenbait gauza eskatzen zitzaizkigun: Lehenengoa eta garrantzitsuena, bolumena eta tonoa kontrolatzea zen. Behin hau lortu ondoren, efektuak gehitu behar ziren, uhinen formak aldatuz pad batzuen bitartez eta potentziometro batzuen bitartez balioak estabilizatu.
 # Proiektuaren zatiak
-Ondorengo argazkian, gure proiektuko eskemako blokeak ikus ditzazkegu, txosten honetan zehar aztertuko eta esplikatuko ditugunak. 
+Ondorengo argazkian, gure proiektuko eskemako blokeak ikus ditzazkegu, txosten honetan zehar aztertuko eta esplikatuko ditugunak. ![](https://user-images.githubusercontent.com/64248787/80187030-40527a80-860f-11ea-9163-4b74fddd85d5.png)
+## Teensy 4.0
+Teensy 4.0-a gailuaren garuna da. Merkatuko mikrokontrolagailu azkarrenetako bat da bere ARM Cortex-M7 prozesagailuari esker. Arduino IDE-arekin erabili daiteke eta horri esker bere erabilera oso erraza da. 
