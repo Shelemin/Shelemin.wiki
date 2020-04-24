@@ -1,5 +1,5 @@
 # Sarrera
- Gure proiektua, theremin batean oinarrituriko musika instrumentu bat egitea zen. Egitea lortu dugun instrumentua theremin elektronikoa da, distantzia sentsoreak erabiliz tonoa eta bolumena kontrolatzeko antenak erabili ordez.
+ Gure proiektua, theremin batean oinarrituriko musika instrumentu bat egitea zen. Guk egindako instrumentua theremin elektronikoa bat da, distantzia sentsoreak erabiliz tonoa eta bolumena kontrolatzeko antenak erabili ordez.
 
 Zer da theremin bat? Lehenengoetako musika-tresna elektronikoetako bat da, musikariaren kontaktu fisikorik gabe kontrola daitekeena. Berezko instrumentua antenaz eta osziladorez osatuta dago, musikariaren eskuaren posizioa detektatzen dutenak eta frekuentzia eta bolumena kontrolatzen dutenak. Hau, instrumentu analogiko bat da eta guk gure erronkan digitalizatu egin dugu. 
 # Eskaera
