@@ -7,4 +7,10 @@ Proiektu honetan zenbait gauza eskatzen zitzaizkigun: Lehenengoa eta garrantzits
 # Proiektuaren zatiak
 Ondorengo argazkian, gure proiektuko eskemako blokeak ikus ditzazkegu, txosten honetan zehar aztertuko eta esplikatuko ditugunak. ![](https://user-images.githubusercontent.com/64248787/80187030-40527a80-860f-11ea-9163-4b74fddd85d5.png)
 ## Teensy 4.0
-Teensy 4.0-a gailuaren garuna da. Merkatuko mikrokontrolagailu azkarrenetako bat da bere ARM Cortex-M7 prozesagailuari esker. Arduino IDE-arekin erabili daiteke eta horri esker bere erabilera oso erraza da. 
+Teensy 4.0-a gailuaren garuna da. Merkatuko mikrokontrolagailu azkarrenetako bat da bere ARM Cortex-M7 prozesagailuari esker. Arduino IDE-arekin erabili daiteke eta horri esker bere erabilera oso erraza da.
+ 
+![](https://user-images.githubusercontent.com/64248787/80187390-da1a2780-860f-11ea-82e2-7b60e989e901.png)
+
+Mikrokontrolagailu honen abiadura dela eta, audioarekin zerikusia duten proiektu eta sistemetan erabiltzen da gehien bat. Audio sistema sortzerakoan, bloke bidezko programazioa erabiltzen da. 
+## Arduino Nano
+Proiektuan erabilitako laser-distantzia sentsoreen irakurketa abiadura Teensy-ren irakurketa abiadura bainon askoz motelagoa zenez, audioan saltokako efektua nabaritzen zen. Hori dela eta, proiektuan arduino nanoa sartzea erabaki genuen. Honela, Arduinoak irakurtzen ditu distantzia sentsoreen datuak gero Teensy-ri bidaltzeko. 
