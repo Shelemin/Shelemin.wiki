@@ -19,9 +19,14 @@ Adafruit MPR121 Capacitive touch sentsorea erabili dugu efektuak kontrolatzen di
 Berezko thereminek dituzten antenak ordezkatzeko VL530X laser sentsoreak erabili ditugu, hauen zeregina eskuaren posizioa detektatu eta horrela frekuentzia eta bolumena kontrolatzea delarik. 
 # Muntatze prozesua
 1. Teensy 4.0-arekin frogak egin eta erabiltzen ikasi genuen. Audio sistema sinple bat sortu genuen proiektuaren hasteko.
+
 ![](https://user-images.githubusercontent.com/64248787/80192917-37b27200-8618-11ea-9991-f67c60e7aa78.png)
+
 2. Ultrasoinu eta laser sentsoreekin frekuentzia eta bolumena kontrolatu genituen programa separatuen bidez eta hainbat froga egin ondoren, erabaki genuen VL530X laser sentsoreak gure proiektuarentzat egokiagoak zirela eskeintzen zuten zehaztasuna zela eta. 
+
 3. Programa bereiztuekin frekuentzia eta bolumena kontrolatzea lortu ondoren, programa bakar batean sartu genuen dena eta bertan arazo nagusi bat sortu zen: Teensy-aren irakurketa abiadura lasar sentsoreen irakurketa abiadura bainon askoz azkarragoa zenez, audioan saltokako efektua nabaritzen zen.
+
 4. Arazo hori konpontzeko, proiektuan Arduino Nano eta zirkuitu estabilizatzaile bat sartu genituen: Arduinok irakurtzen ditu sentsoreen balioak, RC iragazki batzuez azken irakurketen batez bestekoa egiten dugu, eta Teensy-tik irakurri iragazki horien balioak.
+
 5. Karkasa, metakrilatoz egin genuen. Beharrezko piezak konserjeak moztu zizkigun eta gainuntzeko zuloak taladro bidez egin genituen. Hona hemen neurriak: 
 ![](https://user-images.githubusercontent.com/64248787/80192962-4b5dd880-8618-11ea-84a2-11ea4a48b9a4.png)
