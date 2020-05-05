@@ -33,7 +33,10 @@ Soinua sintetizatzea, erreproduzitzea eta analisia erraztea da software honen he
 ## Arduino IDE
 Java programazio hizkuntzan idatzitako aplikazio bat da, Arduino plaketan eta bateragarrietan erabili daitekeena C++ hizkuntzan oinarritutako programak idatzi eta kargatzeko. 
 ### Teensy 4.0-aren programa Arduino
-Programa honen hasieran, “Teensy audio library-n” sortutako audio sistema txertatzen da hasteko. Ondoren, bertan agertzen diren elementuak izendatu eta inizializatzen dira. 
+Programa honen hasieran, “Teensy audio library-n” sortutako audio sistema txertatzen da hasteko. 
+![](https://user-images.githubusercontent.com/64248787/81096204-56611480-8f06-11ea-8f3d-2e71e6663667.png)
+
+Ondoren, bertan agertzen diren elementuak izendatu eta inizializatzen dira. 
 Gero, Arduinoko informazioa jasotzen du, izendatu, map funtzioarekin limitatu eta audio sistemako seinalearekin lotzen da eta bukatzeko, MPR 121sensoreari egokitutako pad bakoitzari efektu bat izendatzen zaio. 
 ### Arduino Nano-ren programa
 Programa hau bi VL530X sentsoreak irakurtzeko, eskuak sentsoreetatik ze distantziatara dauden kalkulatzeko, eta Teensy 4.0-arekin komunikatzeko erabiltzen da. Deskargatutako Libreria bat modifikatuta lortutako programa da, hau da, ez da guk hutsetik egiten hasia, eta bost zati nagusitan banaturik dago.
