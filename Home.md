@@ -30,6 +30,8 @@ Proiektu hau egiterakoan, Arduino Nano eta Teensy 4.0 erabili ditugunez, bi prog
 Gainera, gure proiektuaren audio sistema sortzeko “Teensy Audio Library” softwarea erabili dugu. 
 ## Teensy Audio Library
 Soinua sintetizatzea, erreproduzitzea eta analisia erraztea da software honen helburu nagusia. Liburutegiak hainbat audio “objektu” eskeintzen ditu, Arduinoko sketch-a abian dagoen bitartean prozesa daitezkeenak. Objektu hauek Arduinoko funtzio simple bidez kontrola daitezke. 
+
+![](https://user-images.githubusercontent.com/64248787/81096546-d9826a80-8f06-11ea-8129-5ba2de91252d.png)
 ## Arduino IDE
 Java programazio hizkuntzan idatzitako aplikazio bat da, Arduino plaketan eta bateragarrietan erabili daitekeena C++ hizkuntzan oinarritutako programak idatzi eta kargatzeko. 
 ### Teensy 4.0-aren programa Arduino
