@@ -68,3 +68,23 @@ Proiektuak administratzeko software bat da, gure proiektua eta gure denbora anto
 
 5. Karkasa, metakrilatoz egin genuen. Beharrezko piezak konserjeak moztu zizkigun eta gainuntzeko zuloak taladro bidez egin genituen. Hona hemen neurriak: 
 ![](https://user-images.githubusercontent.com/64248787/80192962-4b5dd880-8618-11ea-84a2-11ea4a48b9a4.png)
+# Ondorioak
+Oso gustura gaude egindako proiektuarekin. Izan ere, eskatzen zitzaigun guztia bete dugu eskatutako denborarako, eta hori taldeko bi partaideak duale formakuntzan geundela, klase ordu gutxiago edukiz. Oraindik hobekuntza txikirenbat ere falta zaio, balioak estabilizatzeko potentziometroak jartzea adibidez. Baina hala eta guztiz ere, thereminak ematen digun soinua oso ona da, eduki ditugun arazoak kontuan harturik.
+
+Edukitako lehen zailtasuna, ultrasoinu sentsoreak Teensy-ra konektatzerakoan baliorik ematen ez zuela zen, baina honen soluzioa erraza izan zen arazoa ultrasoinuaren elikaduran bait zegoen. 3V3 pinetik elikatzen genuen 5V pinetik beharrean, eta hori dela eta ez zuen funtzionatzen.
+
+Sentsoreak banaka probatuta emaitza onak lortzen genituela ikusirik, binaka probatzea erabaki genuen. Ultrasoinu sentsoreekin erraz lortu genuen, baina bukaerako audioa oso eskalatuta ematen zuenez VL530X sentsoreekin probatu genuen. Kontuan harturik banaka emaitza hobea ematen zutela bonaka ere hobea eman behar zuten logikoki. Hala ere, hauen sistema ultrasoinu sentsoreena baino konplikatuagoa zenez, ez genuen lortzen, audio sistemak funtzionatzerik. Adafruit liburutegien eta Teensy-ren arteko konpabilitateaz oso zihur ez geundenez, Arduino Nano bat sartu genuen bien tartean, heuren arteko komunikazio arazorik ez izateko. Honek, sentsoreek emandako balioekin kalkuluak egiten zituen, eta behin kalkulu guztiak eginda Teensy-ra bidaltzen zituen, azken honi lana erraztuz.
+
+Audioaren hobekuntza nabarmena zen ultrasoinu sentsoreekiko, baina hala eta guztiz ere, pixka bat eskalatuta ematen jarraitzen zuen oraindik irteerako audioak. Arazoa Arduino Nanoaren eta Teensy-aren konexioetan egon zitekeela pentxatu genuen, balioak parametro desberditenakoak izan zitezkeela Arduino Nanoaren irteeran eta Teensyaren sarreran, eta horretarako, bien arteko konexioan bi zirkuitu jarri genituen, bi zatiz osaturik. Lehen zatian Nanotik ateratako tentsioa estabilizatzen zen, eta bigarren zatian estabilizaturiko tentsio hori zatitu, Teensy-ren sarrerara Arduinotik ateratakoa baino tentsio estable eta txikiagoa lortuz.
+
+PCB-a egiterakoan, Arduino Nanoko A4 eta A5 pin-ak erabili behar ziren VL530X sentsoreekin konektatzeko, eta arazoa izan zen nahastuta A3 eta A4 pin-etan egin zirela zuloak. Honen soluzioa “txapuzeroa” izan arren sinplea izan zen oso, izan ere, A3 pin-etik ateratzen zen pista moztu eta A5-etik pista horretara zubi bat egitea besterik ez zen.
+
+Edukitako azken arazoa, etxean suertatu zen. Muntai guztia egin ondoren, etxean proba batzuk egiten funtzionatzeari utzi zion. Ez zen Arduino Nanoko seinalerik heltzen Teensy-ra eta hortaz ez zen inongo haudiorik entzuten. Hainbat froga egin ondoren, konturatu ginen potentziometroak jarri aurretik egin genituela ondo emandako froga guztiak, eta hortaz, arazoa potentziometroetan egongo zela zihurrenik. Hauek deskonektatu eta Arduino Nanoa eta Teensy-a berkonfiguratu ondoren proiektuak lehen bezala jarraitzen zuen, arazorik eman gabe. 
+# Erreferentziak
+https://www.pjrc.com/store/teensy40.html
+
+https://hackaday.io/project/8292-microcontroller-audio-workshop-had-supercon-2015
+
+https://www.arduino.cc/en/pmwiki.php?n=Main/ArduinoBoardNano
+
+https://www.st.com/resource/en/datasheet/vl53l0x.pdf
