@@ -18,13 +18,13 @@ Proiektuan erabilitako laser-distantzia sentsoreen irakurketa abiadura Teensy-re
 Adafruit MPR121 Capacitive touch sentsorea erabili dugu efektuak kontrolatzen dituzten pad-ak sortzeko. Honen ordez botoiak edo potentziometroak erabili daitezke, azken hauek etorkizun batean txertatzeko asmoa dugularik. 
 Berezko thereminek dituzten antenak ordezkatzeko VL530X laser sentsoreak erabili ditugu, hauen zeregina eskuaren posizioa detektatu eta horrela frekuentzia eta bolumena kontrolatzea delarik. 
 # Funtzionamendua
-* VL530X Sentsoreek eskuen posizioa detektatzen dute. Hauetako bat bolumenari izendatua eta bestea audioaren frekuentziari izendatua dago.
+* VL530X Sentsoreek eskuen posizioa detektatzen dute. Hauetako bat bolumenari izendatua eta bestea audioaren frekuentziari izendatua dago. Ezker eskuaren parekoa frekuentziari izendaturik dago eta eskuinekoa berriz bolumenari. Eskuak bertikalki mugitu behar dira sentsorearen parean, ardatzetik gehiegi urrunduz gero sentsoreak ezer ez detektatzea gerta litekeelako.
 
-* Posizioari buruzko informazioa Arduino Nanoak irakurtzen eta prozesatzen du, Teensy 4.0-ra pin analogiko bidez bidali aurretik. 
+* Posizioari buruzko informazioa Arduino Nanoak irakurtzen eta prozesatzen du, Teensy 4.0-ra pin analogiko bidez bidali aurretik. Deskargaturiko libreria batek egiten du prozesatzearen lan hau. Kalkulu matematiko batzuekin, sentsoreak botatzen duen laserrak parean duen eskua jo eta berriz jaso arte egiten duen denbora kontuan hartuz, distantzia ateratzen du bertatik, mm-tan ain justu ere. Lortutako emaitz hori map baten bitartez 0 eta 255 arteko pareko balio batera egokitzen dugu, seinale analogikoa lortzeko, eta balio hau bidaltzen da Teensy-ra frekuentzia eta bolumena egoki ditzan. 
 
-* Bi mikrokontrolagailuen pin analogikoen artean zirkuitu estabilizatzaile bat dugu, tentsio estabilizatzaile eta tentsio zatitzaile batez osatua: Beraz, Arduinok sentsoreen balioak irakurtzen ditu, RC iragazkien bidez azken irakurketen batez bestekoa egiten du eta gero Teensy-tik irakurtzen dira balio horiek. 
+* Bi mikrokontrolagailuen pin analogikoen artean zirkuitu estabilizatzaile bat dugu, tentsio estabilizatzaile eta tentsio zatitzaile batez osatua: Beraz, Arduinok sentsoreen balioak irakurtzen ditu, RC iragazkien bidez azken irakurketen batez bestekoa egiten du eta gero Teensy-tik irakurtzen dira balio horiek. Baina Teensy-ren eta Arduino Nanoren arteko parametroak desberdinak direnez, tentsioa estabilizatu ondoren tentsio zatitzaileaz tentsioa txikitzen da Teensy-k bere sarreran balio egokiak jaso ditzan. 
 
-* Bestalde, MPR121 sentsorea dugu Teensy-ra konektatua audio efektu ezberdinak kontrolatu ahal izateko, capacitive-touch izeneko teknologia bidez.
+* Bestalde, MPR121 sentsorea dugu Teensy-ra konektatua audio efektu ezberdinak kontrolatu ahal izateko, capacitive-touch izeneko teknologia bidez. Bertan, 6 pin ditugu konektaturik eta heuretako bat ikutu eta askatzean seinale bat bidaltzen dio Teensy-ari, honek aldaketak eragin ditzan ematen ari den audioko frekuentzian.
 # Softwarea
 Proiektu hau egiterakoan, Arduino Nano eta Teensy 4.0 erabili ditugunez, bi programa egin dira. Programa hauek egiteko erabili dugun programa Arduino izan da eta muntatu aurretik simulazioak egiteko erabili dugun programa Proteus. Gure denbora eta proiektuan zehar egin beharrekoak antolatzeko, trello herraminta erabili dugu. 
 Gainera, gure proiektuaren audio sistema sortzeko “Teensy Audio Library” softwarea erabili dugu. 
@@ -68,6 +68,14 @@ Proiektuak administratzeko software bat da, gure proiektua eta gure denbora anto
 
 5. Karkasa, metakrilatoz egin genuen. Beharrezko piezak konserjeak moztu zizkigun eta gainuntzeko zuloak taladro bidez egin genituen. Hona hemen neurriak: 
 ![](https://user-images.githubusercontent.com/64248787/80192962-4b5dd880-8618-11ea-84a2-11ea4a48b9a4.png)
+# Kalkuluak
+Proiektu honetan kalkulu gehienak Arduinoko libreriek edo sentsoreek egiten dituzte. Hala ere, badira egin behar izan ditugun zenbait kalkulu.
+
+Arduinoak berak egindako kalkulu bat adibidez, map funtzioaren bitartez sentsoreekin kalkulaturiko distantzia balio analogiko bihurtzen du, hau da, eskua 0mm eta 500mm artean dagoen bitartean Teensy-ra 0 eta 255 arteko balio analogiko bat bidaliko da, baliokidea noski.
+
+Eskuz egin beharreko kalkulua, Arduino Nanoa eta Teensy-a konektatzen zituen tentsio zatitzaileko erresistentzien eta tentsio estabilizatzaileko kondentsadorearen kalkuluak egitea zen. Kondentsadorearena probatzen joan ginen behi tentsio zatitzailea prest zegoela, eta emaitzarik honena ematen zuena aukeratu genuen, 470μF-koa. Tentsio zatitzaileko erresistentziak lortzeko ordea, nahikoa zen hasierako tentsioa eta irteerako tentsioa jakitea.
+Beraz, Arduino Nanotik ateratzen zen tentsioa 5V-koa zela genekienez eta Teensy-ra heldu beharrekoa 3.3V-koa, hurrengo formula erabiliz atera genituen 1.700Ω eta 3.300Ω-eko erresistentziak erabili behar genituela:
+
 # Ondorioak
 Oso gustura gaude egindako proiektuarekin. Izan ere, eskatzen zitzaigun guztia bete dugu eskatutako denborarako, eta hori taldeko bi partaideak duale formakuntzan geundela, klase ordu gutxiago edukiz. Oraindik hobekuntza txikirenbat ere falta zaio, balioak estabilizatzeko potentziometroak jartzea adibidez. Baina hala eta guztiz ere, thereminak ematen digun soinua oso ona da, eduki ditugun arazoak kontuan harturik.
 
