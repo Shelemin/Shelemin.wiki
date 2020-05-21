@@ -44,8 +44,12 @@ Gero, Arduinoko informazioa jasotzen du, izendatu, map funtzioarekin limitatu et
 Programa hau bi VL530X sentsoreak irakurtzeko, eskuak sentsoreetatik ze distantziatara dauden kalkulatzeko, eta Teensy 4.0-arekin komunikatzeko erabiltzen da. Deskargatutako Libreria bat modifikatuta lortutako programa da, hau da, ez da guk hutsetik egiten hasia, eta bost zati nagusitan banaturik dago.
 
 Lehen zatian pinak definitzen eta Libreriak deitzen dira, Adafruit_VL530X.h libreriari zehazki. Sentsoreekin konektatzeko 6, 7, A4(SDA0), A5(SCL0) eta GND pin-ak erabiltzen dira, eta Teensy-ra konektatzeko berriz 9 eta 10. Hala ere, 6 eta 7 pin-ak bakarrik izendatzen dira zati honetan, sarrera digitalekoak direlako.
+```cpp
+#include "Adafruit_VL53L0X.h" // libreria gehitzen da
+```
 
-Bigarren eta hirugarren zatiak, funtzio bana dira. Lehenengoan, setID() funtzioan, XSHUT pin-en bidez sentsoreak aktibatu eta desaktibattzen dira, dena ondo doan zihurtatzeko eta bigarren funtzioan, hau da, read_dual_sensors() funtzioan eskuak sentsoreetatik ze distantziara dauden kalkulatzen du.
+Bigarren eta hirugarren zatiak, funtzio bana dira. Lehenengoan, setID() funtzioan, XSHUT pin-en bidez sentsoreak aktibatu eta desaktibatzen dira dena ondo doan zihurtatzeko eta bigarren funtzioan, hau da, read_dual_sensors() funtzioan eskuak sentsoreetatik ze distantziara dauden kalkulatzen du.
+
 
 Laugarren zatian, lehendik izendatu gabe zeuden 9 eta 10 irteerako pin-ak izendatzen dira, XSHUT itzalerako pin-ak abiarazi eta setID() funtzioari deitzen zaio.
 
@@ -75,7 +79,7 @@ Arduinoak berak egindako kalkulu bat adibidez, map funtzioaren bitartez sentsore
 
 Eskuz egin beharreko kalkulua, Arduino Nanoa eta Teensy-a konektatzen zituen tentsio zatitzaileko erresistentzien eta tentsio estabilizatzaileko kondentsadorearen kalkuluak egitea zen. Kondentsadorearena probatzen joan ginen behi tentsio zatitzailea prest zegoela, eta emaitzarik honena ematen zuena aukeratu genuen, 470μF-koa. Tentsio zatitzaileko erresistentziak lortzeko ordea, nahikoa zen hasierako tentsioa eta irteerako tentsioa jakitea.
 Beraz, Arduino Nanotik ateratzen zen tentsioa 5V-koa zela genekienez eta Teensy-ra heldu beharrekoa 3.3V-koa, hurrengo formula erabiliz atera genituen 1.700Ω eta 3.300Ω-eko erresistentziak erabili behar genituela:
-
+![](https://user-images.githubusercontent.com/64248787/82574530-928fa880-9b87-11ea-8bd2-a5eabe2cc141.png)
 # Ondorioak
 Oso gustura gaude egindako proiektuarekin. Izan ere, eskatzen zitzaigun guztia bete dugu eskatutako denborarako, eta hori taldeko bi partaideak duale formakuntzan geundela, klase ordu gutxiago edukiz. Oraindik hobekuntza txikirenbat ere falta zaio, balioak estabilizatzeko potentziometroak jartzea adibidez. Baina hala eta guztiz ere, thereminak ematen digun soinua oso ona da, eduki ditugun arazoak kontuan harturik.
 
