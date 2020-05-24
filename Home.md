@@ -20,11 +20,28 @@ Berezko thereminek dituzten antenak ordezkatzeko VL530X laser sentsoreak erabili
 # Funtzionamendua
 * VL530X Sentsoreek eskuen posizioa detektatzen dute. Hauetako bat bolumenari izendatua eta bestea audioaren frekuentziari izendatua dago. Ezker eskuaren parekoa frekuentziari izendaturik dago eta eskuinekoa berriz bolumenari. Eskuak bertikalki mugitu behar dira sentsorearen parean, ardatzetik gehiegi urrunduz gero sentsoreak ezer ez detektatzea gerta litekeelako.
 
-* Posizioari buruzko informazioa Arduino Nanoak irakurtzen eta prozesatzen du, Teensy 4.0-ra pin analogiko bidez bidali aurretik. Deskargaturiko libreria batek egiten du prozesatzearen lan hau. Kalkulu matematiko batzuekin, sentsoreak botatzen duen laserrak parean duen eskua jo eta berriz jaso arte egiten duen denbora kontuan hartuz, distantzia ateratzen du bertatik, mm-tan ain justu ere. Lortutako emaitz hori map baten bitartez 0 eta 255 arteko pareko balio batera egokitzen dugu, seinale analogikoa lortzeko, eta balio hau bidaltzen da Teensy-ra frekuentzia eta bolumena egoki ditzan. 
+* Posizioari buruzko informazioa Arduino Nanoak irakurtzen eta prozesatzen du, Teensy 4.0-ra pin analogiko bidez bidali aurretik. Deskargaturiko libreria batek egiten du prozesatzearen lan hau. Kalkulu matematiko batzuekin, sentsoreak botatzen duen laserrak parean duen eskua jo eta berriz jaso arte egiten duen denbora kontuan hartuz, distantzia ateratzen du bertatik, mm-tan ain zuzen ere. Lortutako emaitz hori map baten bitartez 0 eta 255 arteko pareko balio batera egokitzen dugu, seinale analogikoa lortzeko, eta balio hau bidaltzen da Teensy-ra frekuentzia eta bolumena egoki ditzan. 
+```cpp
+void loop() {
+  read_dual_sensors();
+    int x = map(distantzia1.RangeMilliMeter, 0, 500, 0, 255);
+    if ( x >= 255) {
+      x= 255;
+      }
+    int y = map(distantzia2.RangeMilliMeter, 0, 500, 0, 255);
+        if ( y >= 255) {
+      y= 255;
+      }
+    analogWrite (9,x);
+    analogWrite (10,y);
+  delay(100);
+}
+```
 
 * Bi mikrokontrolagailuen pin analogikoen artean zirkuitu estabilizatzaile bat dugu, tentsio estabilizatzaile eta tentsio zatitzaile batez osatua: Beraz, Arduinok sentsoreen balioak irakurtzen ditu, RC iragazkien bidez azken irakurketen batez bestekoa egiten du eta gero Teensy-tik irakurtzen dira balio horiek. Baina Teensy-ren eta Arduino Nanoren arteko parametroak desberdinak direnez, tentsioa estabilizatu ondoren tentsio zatitzaileaz tentsioa txikitzen da Teensy-k bere sarreran balio egokiak jaso ditzan. 
 
 * Bestalde, MPR121 sentsorea dugu Teensy-ra konektatua audio efektu ezberdinak kontrolatu ahal izateko, capacitive-touch izeneko teknologia bidez. Bertan, 6 pin ditugu konektaturik eta heuretako bat ikutu eta askatzean seinale bat bidaltzen dio Teensy-ari, honek aldaketak eragin ditzan ematen ari den audioko frekuentzian.
+
 # Softwarea
 Proiektu hau egiterakoan, Arduino Nano eta Teensy 4.0 erabili ditugunez, bi programa egin dira. Programa hauek egiteko erabili dugun programa Arduino izan da eta muntatu aurretik simulazioak egiteko erabili dugun programa Proteus. Gure denbora eta proiektuan zehar egin beharrekoak antolatzeko, trello herraminta erabili dugu. 
 Gainera, gure proiektuaren audio sistema sortzeko “Teensy Audio Library” softwarea erabili dugu. 
@@ -50,16 +67,18 @@ Lehen zatian pinak definitzen eta Libreriak deitzen dira, Adafruit_VL530X.h libr
 
 Bigarren eta hirugarren zatiak, funtzio bana dira. Lehenengoan, setID() funtzioan, XSHUT pin-en bidez sentsoreak aktibatu eta desaktibatzen dira dena ondo doan zihurtatzeko eta bigarren funtzioan, hau da, read_dual_sensors() funtzioan eskuak sentsoreetatik ze distantziara dauden kalkulatzen du.
 
+![](https://user-images.githubusercontent.com/64248787/82577463-50686600-9b8b-11ea-8733-27a32ca2e361.png)
 
 Laugarren zatian, lehendik izendatu gabe zeuden 9 eta 10 irteerako pin-ak izendatzen dira, XSHUT itzalerako pin-ak abiarazi eta setID() funtzioari deitzen zaio.
 
 Bostgarren eta azken zatian, lehenik read_dual_sensors() funtzioari deitzen zaio, sentsoreen balioak jakiteko eta hauek kalkulatu ondoren analogikoki bidaltzen dira Teensy-ra aurreko zatian izendatutako 9 eta 10 pin-en bitartez. Programa amaitzeko delay(100) bat jartzen zaio, segundu bat itxaron dezan, satura ez dadin.
+
 ## Proteus
 Programa honi esker proiektuan zehar beharrezko zirkuituak simulatu ditzazkegu, montatu aurretik antzemanez arazo posibleak. Horrez gain, gure PCB-ak sortzeko herraminta bikaina da. 
 ## Trello
 Proiektuak administratzeko software bat da, gure proiektua eta gure denbora antolatzeko erabili duguna. Aplikazioaren bista orokorra zutabetan banatutako taula bat da, zutabeetako bakoitza kaxetan banatua dagoelarik. Kaxa hauek zutabeetan zehar mugitu daitezke eta bakoitzak eginbehar bati egiten dio erreferentzia. Eginbehar hauek abisu bilakatu daitezke eta taldekide bati edo hainbati esleitu. 
 
-# Muntatze prozesua
+# Muntatze prozesua eta doiketak
 1. Teensy 4.0-arekin frogak egin eta erabiltzen ikasi genuen. Audio sistema sinple bat sortu genuen proiektuaren hasteko.
 
 ![](https://user-images.githubusercontent.com/64248787/80192917-37b27200-8618-11ea-9991-f67c60e7aa78.png)
@@ -72,6 +91,7 @@ Proiektuak administratzeko software bat da, gure proiektua eta gure denbora anto
 
 5. Karkasa, metakrilatoz egin genuen. Beharrezko piezak konserjeak moztu zizkigun eta gainuntzeko zuloak taladro bidez egin genituen. Hona hemen neurriak: 
 ![](https://user-images.githubusercontent.com/64248787/80192962-4b5dd880-8618-11ea-84a2-11ea4a48b9a4.png)
+6. Elikatze iturriari dagokionez, hasiera batean guk geuk egitea pentsatu genuen baina azkenean erostea erabaki genuen proiektuaren beste zati batzuetan pasatzeko denbora. Erositako elikatze iturria bi USB portukoa da, batak Arduino Nano-a eta besteak Teensy 4.0a elikatzen bait-ditu.  
 # Kalkuluak
 Proiektu honetan kalkulu gehienak Arduinoko libreriek edo sentsoreek egiten dituzte. Hala ere, badira egin behar izan ditugun zenbait kalkulu.
 
